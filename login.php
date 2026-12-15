@@ -1,5 +1,57 @@
 <?php
 declare(strict_types=1);
+
+require __DIR__ . '/includes/auth.php';
+require __DIR__ . '/includes/functions.php';
+
+require_guest();
+
+$usuario = '';
+$erro = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $usuario = trim((string) ($_POST['usuario'] ?? ''));
+    $senha = (string) ($_POST['senha'] ?? '');
+
+    if ($usuario === '' || $senha === '') {
+        $erro = [
+            'type' => 'error',
+            'title' => 'Preencha usuário e senha.',
+            'text' => 'Informe os dois campos para entrar no sistema.',
+        ];
+    } else {
+        try {
+            $pdo = require __DIR__ . '/config/db.php';
+            $stmt = $pdo->prepare('SELECT id, nome, usuario, senha_hash FROM usuarios WHERE usuario = :usuario LIMIT 1');
+            $stmt->execute([':usuario' => $usuario]);
+            $row = $stmt->fetch();
+
+            if ($row && password_verify($senha, (string) $row['senha_hash'])) {
+                session_regenerate_id(true);
+                $_SESSION['usuario_id'] = (int) $row['id'];
+                $_SESSION['usuario_nome'] = (string) $row['nome'];
+                $_SESSION['usuario_login'] = (string) $row['usuario'];
+                set_flash('success', 'Bem-vindo(a), ' . $row['nome'] . '.', 'Você entrou no sistema BiblioFácil.');
+                redirect('dashboard.php');
+            }
+
+            $erro = [
+                'type' => 'error',
+                'title' => 'Usuário ou senha inválidos.',
+                'text' => 'Confira os dados informados e tente novamente.',
+            ];
+        } catch (PDOException $e) {
+            error_log('BiblioFácil - erro no login: ' . $e->getMessage());
+            $erro = [
+                'type' => 'error',
+                'title' => 'Não foi possível entrar.',
+                'text' => 'Tente novamente em instantes.',
+            ];
+        }
+    }
+}
+
+$flash = get_flash();
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -59,9 +111,7 @@ declare(strict_types=1);
           </li>
         </ul>
 
-        <p class="support-note">
-          Dúvida de acesso? Procure a coordenação da biblioteca.
-        </p>
+        <p class="support-note">Dúvida de acesso? Procure a coordenação da biblioteca.</p>
       </section>
 
       <section class="login-card-wrap" aria-labelledby="login-titulo">
@@ -74,18 +124,18 @@ declare(strict_types=1);
             </div>
 
             <div id="alert-area" class="alert-area" aria-live="polite">
-              <div id="alert-message" class="app-alert app-alert-info" role="status">
-                <span class="app-alert-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 16v-4m0-4h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div>
-                  <p class="app-alert-title">Faça login para continuar.</p>
-                  <p class="app-alert-text">Use o usuário e a senha cadastrados para o bibliotecário.</p>
-                </div>
-              </div>
+              <?php if ($erro !== null): ?>
+                <?= render_alert($erro['type'], $erro['title'], $erro['text']) ?>
+              <?php elseif ($flash !== null): ?>
+                <?= render_alert($flash['type'], $flash['title'], $flash['text']) ?>
+              <?php elseif (($_GET['msg'] ?? '') === 'sessao'): ?>
+                <?= render_alert('info', 'Faça login para continuar.', 'Sua sessão expirou ou você tentou acessar uma página interna.') ?>
+              <?php else: ?>
+                <?= render_alert('info', 'Faça login para continuar.', 'Use o usuário e a senha cadastrados para o bibliotecário.') ?>
+              <?php endif; ?>
             </div>
 
-            <form id="login-form" class="login-form" action="#" method="post" novalidate>
+            <form id="login-form" class="login-form" action="login.php" method="post" novalidate data-loading>
               <div class="field">
                 <label class="field-label" for="usuario">Usuário <span class="required" aria-hidden="true">*</span></label>
                 <input
@@ -100,7 +150,7 @@ declare(strict_types=1);
                   required
                   aria-required="true"
                   aria-describedby="usuario-ajuda"
-                  value=""
+                  value="<?= e($usuario) ?>"
                 >
                 <p id="usuario-ajuda" class="field-hint">Digite o usuário fornecido pela biblioteca.</p>
               </div>
@@ -108,9 +158,7 @@ declare(strict_types=1);
               <div class="field">
                 <div class="label-row">
                   <label class="field-label" for="senha">Senha <span class="required" aria-hidden="true">*</span></label>
-                  <button type="button" id="toggle-senha" class="link-button" aria-controls="senha" aria-pressed="false">
-                    Mostrar senha
-                  </button>
+                  <button type="button" id="toggle-senha" class="link-button" aria-controls="senha" aria-pressed="false">Mostrar senha</button>
                 </div>
                 <input
                   type="password"
@@ -122,7 +170,6 @@ declare(strict_types=1);
                   required
                   aria-required="true"
                   aria-describedby="senha-ajuda"
-                  value=""
                 >
                 <p id="senha-ajuda" class="field-hint">A senha diferencia maiúsculas de minúsculas.</p>
               </div>
@@ -134,7 +181,7 @@ declare(strict_types=1);
                 </label>
               </div>
 
-              <button type="submit" id="btn-entrar" class="btn btn-primary btn-entrar">
+              <button type="submit" id="btn-entrar" class="btn btn-primary btn-entrar" data-loading-text="Entrando...">
                 <span class="btn-label">Entrar</span>
               </button>
 
@@ -143,9 +190,7 @@ declare(strict_types=1);
           </div>
         </div>
 
-        <p class="environment-note" aria-label="Ambiente de demonstração">
-          Ambiente de demonstração local • Dados fictícios
-        </p>
+        <p class="environment-note">Ambiente de demonstração local • Dados fictícios</p>
       </section>
     </main>
 

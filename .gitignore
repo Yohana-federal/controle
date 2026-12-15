@@ -1,0 +1,9 @@
+# Conexão real (local)
+config/db.php
+
+# Arquivos locais/IDE/SO
+*.local.php
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
