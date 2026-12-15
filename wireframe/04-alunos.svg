@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1120" viewBox="0 0 1500 1120" font-family="Arial, Helvetica, sans-serif">
+  <defs><style>
+    .bg{fill:#F5F7FB;} .card{fill:#FFFFFF;stroke:#DDE3EE;stroke-width:1.5;} .title{font-size:28px;font-weight:700;fill:#111827;}
+    .sub{font-size:14px;fill:#6B7280;} .label{font-size:13px;font-weight:700;fill:#374151;} .hint{font-size:12px;fill:#6B7280;} .note{font-size:12px;fill:#6B7280;}
+    .input{fill:#FFFFFF;stroke:#C8D3E1;stroke-width:1.2;} .input-err{fill:#FFF9F9;stroke:#D96C61;stroke-width:1.2;}
+    .btn{fill:#1F5EFF;} .btn2{fill:#FFFFFF;stroke:#C8D3E1;stroke-width:1.2;} .btn-text{font-size:12px;font-weight:700;fill:#FFFFFF;} .btn-text2{font-size:12px;font-weight:700;fill:#374151;}
+    .alert-ok{fill:#EAF7F1;stroke:#CBE8D9;} .alert-err{fill:#FDECEC;stroke:#F2CFCB;} .alert-warn{fill:#FFF8E6;stroke:#F3E3A8;}
+    .alert-text-ok{font-size:13px;fill:#166B45;} .alert-text-err{font-size:13px;fill:#A33225;} .alert-text-warn{font-size:12px;fill:#8A5A12;}
+    .state{font-size:13px;font-weight:700;fill:#4B5563;} .state-bg{fill:#DDE5F2;}
+    .brand{font-size:22px;font-weight:800;fill:#1F5EFF;} .menu{font-size:13px;font-weight:700;fill:#4B5563;} .menu-active{font-size:13px;font-weight:700;fill:#1F5EFF;} .menu-bg{fill:#EEF3FF;stroke:#1F5EFF;stroke-width:1;}
+    .box{fill:#F8FAFD;stroke:#DCE5F1;} .k{font-size:13px;fill:#5B6678;} .v{font-size:13px;fill:#1F2937;}
+    .badge-g{fill:#E7F5EE;} .badge-g-t{font-size:11px;font-weight:700;fill:#1A7A4C;} .badge-r{fill:#FBEAE8;} .badge-r-t{font-size:11px;font-weight:700;fill:#B83A2D;}
+  </style></defs>
+  <rect width="1500" height="1120" fill="#E9EDF5"/>
+  <text x="40" y="48" class="title">4. Alunos (alunos.php) — F2 — Desktop / Celular / Baixa visão</text>
+  <text x="40" y="72" class="sub">Cadastro (Nome*, Matrícula*, E-mail*) + consulta por matrícula. Mostra status: Livre ou Bloqueado até DD/MM/AAAA.</text>
+
+  <!-- DESKTOP -->
+  <rect x="40" y="100" width="260" height="28" rx="4" class="state-bg"/><text x="50" y="119" class="state">DESKTOP (PADRÃO + CONSULTA BLOQUEADO)</text>
+  <rect x="40" y="140" width="860" height="560" rx="10" class="bg" stroke="#C9D3E3"/>
+  <rect x="40" y="140" width="860" height="75" rx="10" fill="#FFF" stroke="#DDE3EE"/><rect x="40" y="190" width="860" height="25" fill="#FFF"/>
+  <text x="65" y="173" class="brand">BiblioFácil</text><text x="700" y="173" font-size="13" fill="#6B7280">Bibliotecário: Maria</text><text x="845" y="173" font-size="13" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="65" y="206" class="menu">Painel</text><text x="125" y="206" class="menu">Livros</text><rect x="185" y="190" width="60" height="24" rx="6" class="menu-bg"/><text x="196" y="206" class="menu-active">Alunos</text><text x="260" y="206" class="menu">Empréstimos</text>
+  <line x1="40" y1="215" x2="900" y2="215" stroke="#DDE3EE"/>
+  <text x="65" y="250" font-size="24" font-weight="700" fill="#111827">Alunos</text>
+  <text x="65" y="272" class="sub">Cadastre e consulte alunos por matrícula.</text>
+
+  <rect x="65" y="290" width="805" height="170" rx="8" class="card"/>
+  <text x="85" y="318" font-size="16" font-weight="700" fill="#1F2937">Cadastrar aluno</text>
+  <text x="85" y="342" class="label">Nome *</text><rect x="85" y="348" width="360" height="36" rx="6" class="input"/>
+  <text x="465" y="342" class="label">Matrícula *</text><rect x="465" y="348" width="220" height="36" rx="6" class="input"/>
+  <text x="85" y="406" class="label">E-mail *</text><rect x="85" y="412" width="420" height="36" rx="6" class="input"/><text x="98" y="435" font-size="12" fill="#9CA3AF">aluno@exemplo.com</text>
+  <rect x="530" y="412" width="130" height="36" rx="6" class="btn"/><text x="595" y="435" class="btn-text" text-anchor="middle">Cadastrar aluno</text>
+  <rect x="670" y="412" width="80" height="36" rx="6" class="btn2"/><text x="710" y="435" class="btn-text2" text-anchor="middle">Limpar</text>
+
+  <rect x="65" y="475" width="805" height="200" rx="8" class="card"/>
+  <text x="85" y="503" font-size="16" font-weight="700" fill="#1F2937">Consultar aluno</text>
+  <text x="85" y="528" class="label">Matrícula</text><rect x="85" y="534" width="250" height="36" rx="6" class="input"/><text x="98" y="557" font-size="12" fill="#1F2937">2026001</text>
+  <rect x="345" y="534" width="80" height="36" rx="6" class="btn"/><text x="385" y="557" class="btn-text" text-anchor="middle">Buscar</text>
+  <rect x="85" y="585" width="620" height="34" rx="6" class="alert-warn"/><text x="100" y="607" class="alert-text-warn">Aluno com bloqueio ativo até 20/12/2026. Não pode realizar novos empréstimos até esta data.</text>
+  <rect x="85" y="630" width="520" height="35" rx="8" class="box"/>
+  <text x="100" y="652" class="k">Aluno:</text><text x="145" y="652" class="v" font-weight="700">João da Silva (2026001)</text>
+  <text x="360" y="652" class="k">Status:</text><rect x="410" y="637" width="160" height="20" rx="10" class="badge-r"/><text x="422" y="651" class="badge-r-t">Bloqueado até 20/12/2026</text>
+
+  <!-- MOBILE -->
+  <rect x="940" y="100" width="210" height="28" rx="4" class="state-bg"/><text x="950" y="119" class="state">CELULAR (RESPONSIVO)</text>
+  <rect x="940" y="140" width="250" height="700" rx="18" fill="#F5F7FB" stroke="#9AA7BD" stroke-width="2"/>
+  <rect x="1040" y="150" width="50" height="6" rx="3" fill="#C7D1DF"/>
+  <rect x="940" y="170" width="250" height="58" fill="#FFF" stroke="#DDE3EE"/>
+  <text x="960" y="193" font-size="18" font-weight="800" fill="#1F5EFF">BiblioFácil</text><text x="1135" y="193" font-size="12" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="960" y="216" font-size="11" fill="#6B7280">Painel</text><text x="1005" y="216" font-size="11" fill="#6B7280">Livros</text><text x="1045" y="216" font-size="11" font-weight="700" fill="#1F5EFF">Alunos</text><text x="1090" y="216" font-size="11" fill="#6B7280">Emp.</text>
+  <text x="960" y="252" font-size="20" font-weight="700" fill="#111827">Alunos</text>
+  <rect x="956" y="265" width="218" height="300" rx="8" class="card"/>
+  <text x="970" y="288" font-size="14" font-weight="700" fill="#1F2937">Cadastrar aluno</text>
+  <text x="970" y="312" font-size="12" font-weight="700" fill="#374151">Nome *</text><rect x="970" y="318" width="190" height="40" rx="6" class="input"/>
+  <text x="970" y="378" font-size="12" font-weight="700" fill="#374151">Matrícula *</text><rect x="970" y="384" width="190" height="40" rx="6" class="input"/>
+  <text x="970" y="444" font-size="12" font-weight="700" fill="#374151">E-mail *</text><rect x="970" y="450" width="190" height="40" rx="6" class="input"/>
+  <rect x="970" y="502" width="190" height="44" rx="6" class="btn"/><text x="1065" y="529" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">Cadastrar aluno</text>
+  <rect x="956" y="580" width="218" height="170" rx="8" class="card"/>
+  <text x="970" y="604" font-size="14" font-weight="700" fill="#1F2937">Consultar aluno</text>
+  <text x="970" y="628" font-size="12" font-weight="700" fill="#374151">Matrícula</text><rect x="970" y="634" width="190" height="40" rx="6" class="input"/>
+  <rect x="970" y="684" width="190" height="44" rx="6" class="btn"/><text x="1065" y="711" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">Buscar</text>
+  <text x="970" y="742" font-size="11" fill="#6B7280">Digite a matrícula para consultar.</text>
+  <text x="960" y="830" class="note">Mobile: 1 coluna, botões 44px,</text><text x="960" y="844" class="note">campos largura total.</text>
+
+  <!-- LOW VISION -->
+  <rect x="1220" y="100" width="250" height="28" rx="4" class="state-bg"/><text x="1230" y="119" class="state">BAIXA VISÃO (ACESSIBILIDADE)</text>
+  <rect x="1220" y="140" width="250" height="700" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+  <text x="1238" y="175" font-size="22" font-weight="800" fill="#0B3D91">BiblioFácil</text>
+  <text x="1238" y="202" font-size="18" font-weight="700" fill="#111827">Consultar aluno</text>
+  <text x="1238" y="228" font-size="16" font-weight="700" fill="#111827">Matrícula</text>
+  <rect x="1238" y="236" width="214" height="46" rx="6" fill="#FFF" stroke="#111827" stroke-width="2"/><text x="1250" y="265" font-size="18" fill="#111827">2026001</text>
+  <rect x="1238" y="292" width="214" height="48" rx="6" fill="#0B3D91"/><text x="1345" y="322" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">Buscar</text>
+  <rect x="1238" y="355" width="214" height="50" rx="6" fill="#FFF8E6" stroke="#9A620F" stroke-width="2"/>
+  <text x="1250" y="376" font-size="13" font-weight="700" fill="#7A4A00">BLOQUEADO até 20/12/2026.</text>
+  <text x="1250" y="395" font-size="12" fill="#7A4A00">Não pode pegar novos livros.</text>
+  <rect x="1238" y="420" width="214" height="120" rx="8" fill="#F8FAFD" stroke="#111827" stroke-width="1.5"/>
+  <text x="1250" y="446" font-size="15" font-weight="700" fill="#111827">João da Silva</text>
+  <text x="1250" y="470" font-size="14" fill="#111827">Matrícula: 2026001</text>
+  <text x="1250" y="492" font-size="14" fill="#111827">joao@exemplo.com</text>
+  <text x="1250" y="520" font-size="15" font-weight="700" fill="#B00020">STATUS: BLOQUEADO</text>
+  <text x="1250" y="536" font-size="13" fill="#B00020">até 20/12/2026</text>
+  <text x="1238" y="580" font-size="11" fill="#374151">Texto grande, status explícito,</text>
+  <text x="1238" y="594" font-size="11" fill="#374151">contraste alto, sem depender</text>
+  <text x="1238" y="608" font-size="11" fill="#374151">só de cor. Botões 48px.</text>
+
+  <!-- rules -->
+  <rect x="40" y="730" width="1430" height="360" rx="10" fill="#FFFFFF" stroke="#DDE3EE"/>
+  <text x="65" y="765" font-size="18" font-weight="700" fill="#1F2937">Estados e acessibilidade (Alunos)</text>
+  <text x="65" y="795" font-size="14" fill="#374151"><tspan font-weight="700">Carregamento:</tspan> "Cadastrando..." / "Buscando...". <tspan font-weight="700">Vazio:</tspan> "Digite a matrícula para consultar."</text>
+  <text x="65" y="820" font-size="14" fill="#374151"><tspan font-weight="700">Sucesso:</tspan> "Aluno cadastrado com sucesso." / "Aluno sem bloqueio ativo." (mostra cartão com dados).</text>
+  <text x="65" y="845" font-size="14" fill="#374151"><tspan font-weight="700">Erros:</tspan> "Informe o nome." / "Informe a matrícula." / "Informe um e-mail válido." / "Já existe um aluno com esta matrícula." / "Aluno não encontrado..."</text>
+  <text x="65" y="870" font-size="14" fill="#374151"><tspan font-weight="700">Bloqueio:</tspan> "Aluno com bloqueio ativo até DD/MM/AAAA. Não pode realizar novos empréstimos até esta data." + badge Bloqueado.</text>
+  <text x="65" y="900" font-size="14" fill="#374151"><tspan font-weight="700">Celular:</tspan> campos 1 coluna, botões largura total (44px+), resultado em cartão legível.</text>
+  <text x="65" y="925" font-size="14" fill="#374151"><tspan font-weight="700">Baixa visão:</tspan> fonte >=16-18px, contraste alto, status em texto ("LIVRE"/"BLOQUEADO até..."), labels visíveis, foco 3px, erros claros.</text>
+  <text x="65" y="955" font-size="13" fill="#6B7280">Campos cadastro: Nome*, Matrícula*, E-mail*. Consulta: Matrícula. Botões: Cadastrar aluno, Limpar, Buscar.</text>
+</svg>

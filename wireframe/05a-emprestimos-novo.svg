@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980" font-family="Arial, Helvetica, sans-serif">
+  <defs><style>
+    .bg{fill:#F5F7FB;} .card{fill:#FFFFFF;stroke:#DDE3EE;stroke-width:1.5;} .title{font-size:28px;font-weight:700;fill:#111827;}
+    .sub{font-size:14px;fill:#6B7280;} .label{font-size:14px;font-weight:700;fill:#374151;} .hint{font-size:12px;fill:#6B7280;}
+    .input{fill:#FFFFFF;stroke:#C8D3E1;stroke-width:1.2;} .btn{fill:#1F5EFF;} .btn2{fill:#FFFFFF;stroke:#C8D3E1;stroke-width:1.2;}
+    .btn-text{font-size:13px;font-weight:700;fill:#FFFFFF;} .btn-text2{font-size:13px;font-weight:700;fill:#374151;} .btn-dis{fill:#8FAAF2;}
+    .alert-warn{fill:#FFF8E6;stroke:#F3E3A8;} .alert-text-warn{font-size:12px;fill:#8A5A12;}
+    .state{font-size:13px;font-weight:700;fill:#4B5563;} .state-bg{fill:#DDE5F2;} .note{font-size:13px;fill:#6B7280;}
+    .brand{font-size:22px;font-weight:800;fill:#1F5EFF;} .menu{font-size:14px;font-weight:700;fill:#4B5563;} .menu-active{font-size:14px;font-weight:700;fill:#1F5EFF;} .menu-bg{fill:#EEF3FF;stroke:#1F5EFF;stroke-width:1;}
+    .box{fill:#F8FAFD;stroke:#DCE5F1;} .k{font-size:13px;fill:#5B6678;} .v{font-size:13px;fill:#1F2937;}
+    .tab{font-size:13px;font-weight:700;fill:#5B6678;} .tab-a{font-size:13px;font-weight:700;fill:#1F5EFF;} .step{font-size:12px;font-weight:700;fill:#1F5EFF;}
+    .badge-g{fill:#E7F5EE;} .badge-g-t{font-size:11px;font-weight:700;fill:#1A7A4C;} .badge-r{fill:#FBEAE8;} .badge-r-t{font-size:11px;font-weight:700;fill:#B83A2D;}
+  </style></defs>
+  <rect width="1500" height="980" fill="#E9EDF5"/>
+  <text x="40" y="48" class="title">5A. Empréstimos — Novo empréstimo (F3) — Desktop / Celular / Baixa visão</text>
+  <text x="40" y="72" class="sub">Fluxo: buscar aluno por matrícula → exibir aluno → escolher livro disponível → confirmar. Bloqueado = impede. Sem livro disponível = impede.</text>
+
+  <!-- DESKTOP -->
+  <rect x="40" y="100" width="140" height="28" rx="4" class="state-bg"/><text x="50" y="119" class="state">DESKTOP (PADRÃO)</text>
+  <rect x="40" y="140" width="860" height="420" rx="10" class="bg" stroke="#C9D3E3"/>
+  <rect x="40" y="140" width="860" height="80" rx="10" fill="#FFF" stroke="#DDE3EE"/><rect x="40" y="195" width="860" height="25" fill="#FFF"/>
+  <text x="65" y="175" class="brand">BiblioFácil</text><text x="700" y="175" font-size="13" fill="#6B7280">Bibliotecário: Maria</text><text x="845" y="175" font-size="13" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="65" y="210" class="menu" font-size="13">Painel</text><text x="125" y="210" class="menu" font-size="13">Livros</text><text x="185" y="210" class="menu" font-size="13">Alunos</text><rect x="245" y="194" width="95" height="24" rx="6" class="menu-bg"/><text x="255" y="210" class="menu-active" font-size="13">Empréstimos</text>
+  <line x1="40" y1="220" x2="900" y2="220" stroke="#DDE3EE"/>
+  <text x="65" y="255" font-size="24" font-weight="700" fill="#111827">Empréstimos</text>
+  <text x="65" y="288" class="tab-a">Novo empréstimo</text><line x1="65" y1="295" x2="175" y2="295" stroke="#1F5EFF" stroke-width="3"/><text x="195" y="288" class="tab">Ativos (2)</text><text x="275" y="288" class="tab">Devolvidos</text>
+  <line x1="65" y1="298" x2="870" y2="298" stroke="#DDE3EE"/>
+  <rect x="65" y="312" width="805" height="230" rx="8" class="card"/>
+  <text x="90" y="340" font-size="16" font-weight="700" fill="#1F2937">Novo empréstimo</text>
+  <text x="90" y="362" class="step">1. IDENTIFICAR ALUNO</text>
+  <text x="90" y="382" class="label" font-size="13">Matrícula do aluno *</text>
+  <rect x="90" y="388" width="220" height="36" rx="6" class="input"/><text x="102" y="411" font-size="13" fill="#1F2937">2026001</text>
+  <rect x="320" y="388" width="110" height="36" rx="6" class="btn"/><text x="375" y="411" class="btn-text" text-anchor="middle" font-size="12">Buscar aluno</text>
+  <rect x="90" y="434" width="620" height="40" rx="8" class="box"/>
+  <text x="105" y="458" class="k">Aluno:</text><text x="150" y="458" class="v" font-weight="700">João da Silva (2026001)</text><text x="360" y="458" class="k">Status:</text><rect x="405" y="444" width="45" height="20" rx="10" class="badge-g"/><text x="417" y="458" class="badge-g-t">Livre</text>
+  <text x="90" y="496" class="step">2. SELECIONAR LIVRO</text>
+  <rect x="90" y="504" width="360" height="34" rx="6" class="input"/><text x="102" y="526" font-size="12" fill="#1F2937">Estruturas de Dados — N. Wirth</text>
+  <text x="465" y="526" class="hint">Prevista: 29/12/2026 (14 dias)</text>
+  <rect x="670" y="502" width="150" height="36" rx="6" class="btn"/><text x="745" y="525" class="btn-text" text-anchor="middle" font-size="12">Confirmar empréstimo</text>
+
+  <!-- MOBILE -->
+  <rect x="940" y="100" width="210" height="28" rx="4" class="state-bg"/><text x="950" y="119" class="state">CELULAR (RESPONSIVO)</text>
+  <rect x="940" y="140" width="250" height="520" rx="18" fill="#F5F7FB" stroke="#9AA7BD" stroke-width="2"/>
+  <rect x="1040" y="150" width="50" height="6" rx="3" fill="#C7D1DF"/>
+  <rect x="940" y="170" width="250" height="58" rx="0" fill="#FFF" stroke="#DDE3EE"/>
+  <text x="960" y="193" font-size="18" font-weight="800" fill="#1F5EFF">BiblioFácil</text><text x="1135" y="193" font-size="12" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="960" y="216" font-size="11" font-weight="700" fill="#1F5EFF">Painel</text><text x="1005" y="216" font-size="11" fill="#6B7280">Livros</text><text x="1048" y="216" font-size="11" fill="#6B7280">Alunos</text><text x="1092" y="216" font-size="11" fill="#6B7280">Emp.</text>
+  <text x="960" y="252" font-size="20" font-weight="700" fill="#111827">Empréstimos</text>
+  <text x="960" y="276" font-size="11" font-weight="700" fill="#1F5EFF">Novo</text><text x="1000" y="276" font-size="11" fill="#6B7280">Ativos</text><text x="1042" y="276" font-size="11" fill="#6B7280">Devolvidos</text>
+  <line x1="956" y1="282" x2="1174" y2="282" stroke="#DDE3EE"/>
+  <rect x="956" y="295" width="218" height="345" rx="8" class="card"/>
+  <text x="970" y="320" font-size="14" font-weight="700" fill="#1F2937">Novo empréstimo</text>
+  <text x="970" y="342" class="step">1. IDENTIFICAR ALUNO</text>
+  <text x="970" y="360" font-size="12" font-weight="700" fill="#374151">Matrícula *</text>
+  <rect x="970" y="366" width="190" height="40" rx="6" class="input"/>
+  <rect x="970" y="414" width="190" height="40" rx="6" class="btn"/><text x="1065" y="439" class="btn-text" text-anchor="middle" font-size="13">Buscar aluno</text>
+  <line x1="970" y1="468" x2="1160" y2="468" stroke="#E5E9F1"/>
+  <text x="970" y="490" class="step">2. SELECIONAR LIVRO</text>
+  <text x="970" y="512" font-size="12" fill="#6B7280">Busque um aluno primeiro.</text>
+  <rect x="970" y="530" width="190" height="40" rx="6" class="input"/><text x="982" y="555" font-size="11" fill="#9CA3AF">Selecione um livro...</text>
+  <rect x="970" y="580" width="190" height="44" rx="6" class="btn-dis"/><text x="1065" y="607" font-size="12" font-weight="700" fill="#FFF" text-anchor="middle">Confirmar empréstimo</text>
+  <text x="960" y="650" class="note" font-size="11">Mobile: 1 coluna, botões largura</text>
+  <text x="960" y="664" class="note" font-size="11">total, toque >= 44px, menu quebra.</text>
+
+  <!-- LOW VISION -->
+  <rect x="1220" y="100" width="250" height="28" rx="4" class="state-bg"/><text x="1230" y="119" class="state">BAIXA VISÃO (ACESSIBILIDADE)</text>
+  <rect x="1220" y="140" width="250" height="520" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+  <text x="1238" y="175" font-size="22" font-weight="800" fill="#0B3D91">BiblioFácil</text>
+  <text x="1238" y="198" font-size="14" fill="#111827">Bibliotecário: Maria</text>
+  <text x="1238" y="218" font-size="14" font-weight="700" fill="#B00020" text-decoration="underline">Sair</text>
+  <line x1="1238" y1="228" x2="1452" y2="228" stroke="#111827"/>
+  <text x="1238" y="255" font-size="22" font-weight="700" fill="#111827">Novo empréstimo</text>
+  <text x="1238" y="282" font-size="16" font-weight="700" fill="#111827">1. Matrícula do aluno *</text>
+  <rect x="1238" y="292" width="214" height="48" rx="6" fill="#FFF" stroke="#111827" stroke-width="2"/>
+  <text x="1250" y="322" font-size="18" fill="#111827">2026001</text>
+  <rect x="1238" y="350" width="214" height="48" rx="6" fill="#0B3D91"/><text x="1345" y="380" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">Buscar aluno</text>
+  <rect x="1238" y="410" width="214" height="56" rx="6" fill="#F0F7F2" stroke="#1A7A4C" stroke-width="2"/>
+  <text x="1250" y="434" font-size="15" font-weight="700" fill="#111827">João da Silva</text>
+  <text x="1250" y="454" font-size="14" fill="#1A7A4C" font-weight="700">Status: LIVRE</text>
+  <text x="1238" y="492" font-size="16" font-weight="700" fill="#111827">2. Livro *</text>
+  <rect x="1238" y="500" width="214" height="48" rx="6" fill="#FFF" stroke="#111827" stroke-width="2"/>
+  <text x="1250" y="530" font-size="13" fill="#111827">Estruturas de Dados ▼</text>
+  <rect x="1238" y="560" width="214" height="52" rx="6" fill="#0B3D91"/><text x="1345" y="592" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">Confirmar empréstimo</text>
+  <text x="1238" y="640" font-size="11" fill="#374151">Alto contraste, fonte 16-18px,</text>
+  <text x="1238" y="654" font-size="11" fill="#374151">botões 48px, foco visível,</text>
+  <text x="1238" y="668" font-size="11" fill="#374151">labels claros, status por texto.</text>
+
+  <!-- REGRAS RESPONSIVAS -->
+  <rect x="40" y="700" width="1430" height="250" rx="10" fill="#FFFFFF" stroke="#DDE3EE"/>
+  <text x="65" y="735" font-size="18" font-weight="700" fill="#1F2937">Diretrizes responsivas e de baixa visão (aplicar em todas as telas)</text>
+  <text x="65" y="765" font-size="14" fill="#374151">• <tspan font-weight="700">Celular (&lt; 600px):</tspan> 1 coluna; menu empilhado/quebrado; botões largura total; campos 100%; tabelas com rolagem horizontal; alvos de toque >= 44px.</text>
+  <text x="65" y="790" font-size="14" fill="#374151">• <tspan font-weight="700">Baixa visão:</tspan> fonte base >= 18px; títulos >= 24px; contraste alto (texto #111 sobre fundo claro); botões >= 48px; foco com borda 3px visível.</text>
+  <text x="65" y="815" font-size="14" fill="#374151">• <tspan font-weight="700">Não depender só de cor:</tspan> status com texto ("Atrasado", "Bloqueado até DD/MM/AAAA", "Livre") + ícone/borda quando possível.</text>
+  <text x="65" y="840" font-size="14" fill="#374151">• <tspan font-weight="700">Formulários:</tspan> labels sempre visíveis; mensagens de erro próximas ao campo e no topo; preservar valores digitados.</text>
+  <text x="65" y="865" font-size="14" fill="#374151">• <tspan font-weight="700">Feedback:</tspan> mensagens claras em pt-BR; confirmação antes de devolver; botões com estado "Processando..." para evitar duplo envio.</text>
+  <text x="65" y="900" font-size="13" fill="#6B7280">Obs.: as telas 5B e 5C mostram os mesmos padrões responsivos/baixa visão aplicados às abas Ativos e Devolvidos.</text>
+</svg>

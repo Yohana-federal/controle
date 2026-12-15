@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" font-family="Arial, Helvetica, sans-serif">
+  <defs><style>
+    .bg{fill:#F5F7FB;} .card{fill:#FFFFFF;stroke:#DDE3EE;stroke-width:1.5;} .title{font-size:28px;font-weight:700;fill:#111827;}
+    .sub{font-size:14px;fill:#6B7280;} .label{font-size:13px;font-weight:700;fill:#374151;} .hint{font-size:12px;fill:#6B7280;} .note{font-size:12px;fill:#6B7280;}
+    .input{fill:#FFFFFF;stroke:#C8D3E1;stroke-width:1.2;} .btn{fill:#1F5EFF;} .btn-text{font-size:13px;font-weight:700;fill:#FFFFFF;}
+    .alert-ok{fill:#EAF7F1;stroke:#CBE8D9;} .alert-info{fill:#EEF3FF;stroke:#D5E2FF;}
+    .alert-text-ok{font-size:13px;fill:#166B45;} .alert-text-info{font-size:13px;fill:#1A4FC7;}
+    .state{font-size:13px;font-weight:700;fill:#4B5563;} .state-bg{fill:#DDE5F2;}
+    .brand{font-size:22px;font-weight:800;fill:#1F5EFF;} .step{font-size:12px;font-weight:700;fill:#1F5EFF;} .box{fill:#F8FAFD;stroke:#DCE5F1;}
+  </style></defs>
+  <rect width="1500" height="760" fill="#E9EDF5"/>
+  <text x="40" y="48" class="title">6. Sair / Logout (logout.php) — F1 — Desktop / Celular / Baixa visão</text>
+  <text x="40" y="72" class="sub">Sem tela própria. Encerra sessão e redireciona para login. Mostra confirmação no login. Se sem sessão, redireciona silenciosamente.</text>
+
+  <!-- DESKTOP FLOW -->
+  <rect x="40" y="100" width="190" height="28" rx="4" class="state-bg"/><text x="50" y="119" class="state">DESKTOP (FLUXO)</text>
+  <rect x="40" y="140" width="860" height="350" rx="10" class="bg" stroke="#C9D3E3"/>
+  <rect x="65" y="165" width="810" height="300" rx="8" class="card"/>
+  <text x="90" y="195" font-size="18" font-weight="700" fill="#1F2937">Fluxo de logout</text>
+  <rect x="90" y="215" width="220" height="130" rx="8" class="box"/>
+  <text x="110" y="240" class="step">PASSO 1 — CLICAR "SAIR"</text>
+  <text x="110" y="265" font-size="13" fill="#374151">Usuário clica em Sair no menu</text>
+  <text x="110" y="283" font-size="13" fill="#374151">de qualquer tela protegida.</text>
+  <rect x="110" y="300" width="180" height="34" rx="6" fill="#FFF" stroke="#DDE3EE"/>
+  <text x="125" y="322" font-size="14" font-weight="800" fill="#1F5EFF">BiblioFácil</text>
+  <text x="250" y="322" font-size="12" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="330" y="285" font-size="34" fill="#7B8698">→</text>
+  <rect x="360" y="215" width="220" height="130" rx="8" class="box"/>
+  <text x="380" y="240" class="step">PASSO 2 — SERVIDOR</text>
+  <text x="380" y="265" font-size="13" fill="#374151">Encerra sessão PHP.</text>
+  <text x="380" y="285" font-size="13" fill="#374151">Redireciona para</text>
+  <text x="380" y="303" font-size="12" fill="#374151" font-family="Consolas, monospace">login.php?msg=logout</text>
+  <text x="380" y="330" font-size="12" fill="#6B7280">Sem sessão: redirect silencioso.</text>
+  <text x="600" y="285" font-size="34" fill="#7B8698">→</text>
+  <rect x="630" y="215" width="220" height="220" rx="8" class="box"/>
+  <text x="650" y="240" class="step">PASSO 3 — LOGIN</text>
+  <rect x="645" y="252" width="190" height="170" rx="8" class="card"/>
+  <text x="740" y="278" font-size="18" font-weight="800" fill="#1F5EFF" text-anchor="middle">BiblioFácil</text>
+  <rect x="658" y="290" width="164" height="28" rx="6" class="alert-ok"/><text x="668" y="309" font-size="10" fill="#166B45">Sessão encerrada com sucesso.</text>
+  <text x="658" y="338" font-size="11" font-weight="700" fill="#374151">Usuário *</text><rect x="658" y="344" width="164" height="28" rx="5" class="input"/>
+  <text x="658" y="388" font-size="11" font-weight="700" fill="#374151">Senha *</text><rect x="658" y="394" width="164" height="28" rx="5" class="input"/>
+  <rect x="90" y="380" width="500" height="40" rx="6" fill="#F7F9FC" stroke="#E3E8F0"/>
+  <text x="105" y="405" font-size="13" fill="#5B6678"><tspan font-weight="700">Critério F1:</tspan> após sair, sessão encerrada e URL interna protegida redireciona para login.</text>
+
+  <!-- MOBILE -->
+  <rect x="940" y="100" width="210" height="28" rx="4" class="state-bg"/><text x="950" y="119" class="state">CELULAR (RESPONSIVO)</text>
+  <rect x="940" y="140" width="250" height="430" rx="18" fill="#F5F7FB" stroke="#9AA7BD" stroke-width="2"/>
+  <rect x="1040" y="150" width="50" height="6" rx="3" fill="#C7D1DF"/>
+  <rect x="940" y="170" width="250" height="58" fill="#FFF" stroke="#DDE3EE"/>
+  <text x="960" y="193" font-size="18" font-weight="800" fill="#1F5EFF">BiblioFácil</text><text x="1135" y="193" font-size="12" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="960" y="216" font-size="11" fill="#6B7280">Painel</text><text x="1005" y="216" font-size="11" fill="#6B7280">Livros</text><text x="1045" y="216" font-size="11" fill="#6B7280">Alunos</text><text x="1088" y="216" font-size="11" fill="#6B7280">Emp.</text>
+  <text x="1065" y="270" font-size="28" fill="#7B8698" text-anchor="middle">↓</text>
+  <text x="1065" y="295" font-size="12" fill="#5B6678" text-anchor="middle">encerra sessão + redireciona</text>
+  <text x="1065" y="325" font-size="28" fill="#7B8698" text-anchor="middle">↓</text>
+  <rect x="956" y="340" width="218" height="200" rx="10" class="card"/>
+  <text x="1065" y="370" font-size="20" font-weight="800" fill="#1F5EFF" text-anchor="middle">BiblioFácil</text>
+  <rect x="972" y="382" width="186" height="30" rx="6" class="alert-ok"/><text x="982" y="402" font-size="11" fill="#166B45">Sessão encerrada com sucesso.</text>
+  <text x="972" y="432" font-size="12" font-weight="700" fill="#374151">Usuário *</text><rect x="972" y="438" width="186" height="38" rx="6" class="input"/>
+  <rect x="972" y="486" width="186" height="40" rx="6" class="btn"/><text x="1065" y="511" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">Entrar</text>
+  <text x="960" y="560" class="note">Mobile: "Sair" visível no topo,</text><text x="960" y="574" class="note">alvo de toque >= 44px.</text>
+
+  <!-- LOW VISION -->
+  <rect x="1220" y="100" width="250" height="28" rx="4" class="state-bg"/><text x="1230" y="119" class="state">BAIXA VISÃO (ACESSIBILIDADE)</text>
+  <rect x="1220" y="140" width="250" height="430" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+  <text x="1238" y="178" font-size="22" font-weight="800" fill="#0B3D91">BiblioFácil</text>
+  <text x="1238" y="204" font-size="15" fill="#111827">Bibliotecário: Maria</text>
+  <rect x="1238" y="218" width="214" height="48" rx="6" fill="#FFF" stroke="#B00020" stroke-width="2"/>
+  <text x="1345" y="248" font-size="18" font-weight="700" fill="#B00020" text-anchor="middle">Sair do sistema</text>
+  <text x="1345" y="292" font-size="22" fill="#111827" text-anchor="middle">↓</text>
+  <text x="1345" y="316" font-size="13" fill="#111827" text-anchor="middle">Sessão encerrada</text>
+  <text x="1345" y="340" font-size="22" fill="#111827" text-anchor="middle">↓</text>
+  <rect x="1238" y="352" width="214" height="44" rx="6" fill="#EAF7F1" stroke="#1A7A4C" stroke-width="2"/>
+  <text x="1345" y="372" font-size="13" font-weight="700" fill="#166B45" text-anchor="middle">Sessão encerrada com sucesso.</text>
+  <text x="1250" y="392" font-size="11" fill="#166B45" text-anchor="middle"></text>
+  <text x="1238" y="430" font-size="16" font-weight="700" fill="#111827">Usuário (obrigatório)</text>
+  <rect x="1238" y="438" width="214" height="46" rx="6" fill="#FFF" stroke="#111827" stroke-width="2"/>
+  <rect x="1238" y="496" width="214" height="50" rx="6" fill="#0B3D91"/><text x="1345" y="527" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">Entrar</text>
+  <text x="1238" y="565" font-size="11" fill="#374151">"Sair" com texto claro, botão</text>
+  <text x="1238" y="579" font-size="11" fill="#374151">grande, contraste alto, foco visível.</text>
+
+  <!-- rules -->
+  <rect x="40" y="520" width="860" height="200" rx="10" fill="#FFFFFF" stroke="#DDE3EE"/>
+  <text x="65" y="555" font-size="18" font-weight="700" fill="#1F2937">Estados e acessibilidade (Sair)</text>
+  <text x="65" y="585" font-size="14" fill="#374151"><tspan font-weight="700">Sucesso:</tspan> "Sessão encerrada com sucesso." exibida no login. <tspan font-weight="700">Sem sessão:</tspan> redireciona silenciosamente para login.</text>
+  <text x="65" y="610" font-size="14" fill="#374151"><tspan font-weight="700">Carregamento/vazio:</tspan> N/A (ação de redirecionamento).</text>
+  <text x="65" y="640" font-size="14" fill="#374151"><tspan font-weight="700">Celular/baixa visão:</tspan> link "Sair" sempre visível no topo, alvo >=44px, texto explícito ("Sair"/"Sair do sistema"),</text>
+  <text x="65" y="662" font-size="14" fill="#374151">contraste alto, foco visível. Mensagem de confirmação legível no login.</text>
+</svg>

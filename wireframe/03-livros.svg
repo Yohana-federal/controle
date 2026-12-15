@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1120" viewBox="0 0 1500 1120" font-family="Arial, Helvetica, sans-serif">
+  <defs><style>
+    .bg{fill:#F5F7FB;} .card{fill:#FFFFFF;stroke:#DDE3EE;stroke-width:1.5;} .title{font-size:28px;font-weight:700;fill:#111827;}
+    .sub{font-size:14px;fill:#6B7280;} .label{font-size:13px;font-weight:700;fill:#374151;} .hint{font-size:12px;fill:#6B7280;} .note{font-size:12px;fill:#6B7280;}
+    .input{fill:#FFFFFF;stroke:#C8D3E1;stroke-width:1.2;} .input-err{fill:#FFF9F9;stroke:#D96C61;stroke-width:1.2;}
+    .btn{fill:#1F5EFF;} .btn2{fill:#FFFFFF;stroke:#C8D3E1;stroke-width:1.2;} .btn-text{font-size:12px;font-weight:700;fill:#FFFFFF;} .btn-text2{font-size:12px;font-weight:700;fill:#374151;} .btn-dis{fill:#8FAAF2;}
+    .alert-ok{fill:#EAF7F1;stroke:#CBE8D9;} .alert-err{fill:#FDECEC;stroke:#F2CFCB;} .alert-info{fill:#EEF3FF;stroke:#D5E2FF;}
+    .alert-text-ok{font-size:13px;fill:#166B45;} .alert-text-err{font-size:13px;fill:#A33225;} .alert-text-info{font-size:13px;fill:#1A4FC7;}
+    .state{font-size:13px;font-weight:700;fill:#4B5563;} .state-bg{fill:#DDE5F2;}
+    .brand{font-size:22px;font-weight:800;fill:#1F5EFF;} .menu{font-size:13px;font-weight:700;fill:#4B5563;} .menu-active{font-size:13px;font-weight:700;fill:#1F5EFF;} .menu-bg{fill:#EEF3FF;stroke:#1F5EFF;stroke-width:1;}
+    .th{font-size:11px;font-weight:700;fill:#5B6678;} .td{font-size:12px;fill:#1F2937;} .line{stroke:#E3E8F0;stroke-width:1;}
+    .badge-g{fill:#E7F5EE;} .badge-g-t{font-size:11px;font-weight:700;fill:#1A7A4C;} .badge-b{fill:#EAF1FF;} .badge-b-t{font-size:11px;font-weight:700;fill:#285FCF;}
+  </style></defs>
+  <rect width="1500" height="1120" fill="#E9EDF5"/>
+  <text x="40" y="48" class="title">3. Livros (livros.php) — F2 — Desktop / Celular / Baixa visão</text>
+  <text x="40" y="72" class="sub">Cadastro (Título*, Autor*, ISBN opcional) + lista/busca. Estados: carregando, vazio, busca vazia, sucesso, erro de validação/sistema.</text>
+
+  <!-- DESKTOP -->
+  <rect x="40" y="100" width="220" height="28" rx="4" class="state-bg"/><text x="50" y="119" class="state">DESKTOP (PADRÃO + ERRO)</text>
+  <rect x="40" y="140" width="860" height="560" rx="10" class="bg" stroke="#C9D3E3"/>
+  <rect x="40" y="140" width="860" height="75" rx="10" fill="#FFF" stroke="#DDE3EE"/><rect x="40" y="190" width="860" height="25" fill="#FFF"/>
+  <text x="65" y="173" class="brand">BiblioFácil</text><text x="700" y="173" font-size="13" fill="#6B7280">Bibliotecário: Maria</text><text x="845" y="173" font-size="13" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="65" y="206" class="menu">Painel</text><rect x="120" y="190" width="58" height="24" rx="6" class="menu-bg"/><text x="130" y="206" class="menu-active">Livros</text><text x="195" y="206" class="menu">Alunos</text><text x="255" y="206" class="menu">Empréstimos</text>
+  <line x1="40" y1="215" x2="900" y2="215" stroke="#DDE3EE"/>
+  <text x="65" y="250" font-size="24" font-weight="700" fill="#111827">Livros</text>
+  <text x="65" y="272" class="sub">Cadastre e consulte os livros do acervo.</text>
+  <rect x="65" y="288" width="430" height="34" rx="6" class="alert-ok"/><text x="80" y="310" class="alert-text-ok">Livro cadastrado com sucesso.</text>
+  <rect x="65" y="335" width="805" height="150" rx="8" class="card"/>
+  <text x="85" y="360" font-size="16" font-weight="700" fill="#1F2937">Cadastrar livro</text>
+  <text x="85" y="384" class="label">Título *</text><rect x="85" y="390" width="360" height="36" rx="6" class="input"/>
+  <text x="465" y="384" class="label">Autor *</text><rect x="465" y="390" width="360" height="36" rx="6" class="input"/>
+  <text x="85" y="448" class="label">ISBN (opcional)</text><rect x="85" y="454" width="220" height="34" rx="6" class="input"/>
+  <rect x="330" y="452" width="130" height="36" rx="6" class="btn"/><text x="395" y="475" class="btn-text" text-anchor="middle">Cadastrar livro</text>
+  <rect x="470" y="452" width="80" height="36" rx="6" class="btn2"/><text x="510" y="475" class="btn-text2" text-anchor="middle">Limpar</text>
+  <rect x="65" y="500" width="805" height="180" rx="8" class="card"/>
+  <text x="85" y="525" font-size="16" font-weight="700" fill="#1F2937">Lista de livros</text>
+  <text x="85" y="548" class="label">Buscar por título, autor ou ISBN</text>
+  <rect x="85" y="554" width="300" height="36" rx="6" class="input"/><rect x="395" y="554" width="75" height="36" rx="6" class="btn"/><text x="432" y="577" class="btn-text" text-anchor="middle">Buscar</text><rect x="478" y="554" width="95" height="36" rx="6" class="btn2"/><text x="525" y="577" class="btn-text2" text-anchor="middle">Limpar busca</text>
+  <text x="85" y="616" class="th">TÍTULO</text><text x="360" y="616" class="th">AUTOR</text><text x="580" y="616" class="th">ISBN</text><text x="740" y="616" class="th">STATUS</text>
+  <line x1="85" y1="624" x2="850" y2="624" class="line"/>
+  <text x="85" y="646" class="td">Estruturas de Dados</text><text x="360" y="646" class="td">N. Wirth</text><text x="580" y="646" class="td">978-...</text><rect x="735" y="631" width="74" height="20" rx="10" class="badge-g"/><text x="748" y="645" class="badge-g-t">Disponível</text>
+  <line x1="85" y1="656" x2="850" y2="656" class="line"/>
+  <text x="85" y="676" class="td">Banco de Dados</text><text x="360" y="676" class="td">Elmasri</text><text x="580" y="676" class="td">978-...</text><rect x="735" y="661" width="82" height="20" rx="10" class="badge-b"/><text x="748" y="675" class="badge-b-t">Emprestado</text>
+
+  <!-- MOBILE -->
+  <rect x="940" y="100" width="210" height="28" rx="4" class="state-bg"/><text x="950" y="119" class="state">CELULAR (RESPONSIVO)</text>
+  <rect x="940" y="140" width="250" height="640" rx="18" fill="#F5F7FB" stroke="#9AA7BD" stroke-width="2"/>
+  <rect x="1040" y="150" width="50" height="6" rx="3" fill="#C7D1DF"/>
+  <rect x="940" y="170" width="250" height="58" fill="#FFF" stroke="#DDE3EE"/>
+  <text x="960" y="193" font-size="18" font-weight="800" fill="#1F5EFF">BiblioFácil</text><text x="1135" y="193" font-size="12" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="960" y="216" font-size="11" fill="#6B7280">Painel</text><text x="1005" y="216" font-size="11" font-weight="700" fill="#1F5EFF">Livros</text><text x="1045" y="216" font-size="11" fill="#6B7280">Alunos</text><text x="1088" y="216" font-size="11" fill="#6B7280">Emp.</text>
+  <text x="960" y="252" font-size="20" font-weight="700" fill="#111827">Livros</text>
+  <rect x="956" y="265" width="218" height="260" rx="8" class="card"/>
+  <text x="970" y="288" font-size="14" font-weight="700" fill="#1F2937">Cadastrar livro</text>
+  <text x="970" y="310" font-size="12" font-weight="700" fill="#374151">Título *</text><rect x="970" y="316" width="190" height="40" rx="6" class="input"/>
+  <text x="970" y="376" font-size="12" font-weight="700" fill="#374151">Autor *</text><rect x="970" y="382" width="190" height="40" rx="6" class="input"/>
+  <text x="970" y="442" font-size="12" font-weight="700" fill="#374151">ISBN (opcional)</text><rect x="970" y="448" width="190" height="40" rx="6" class="input"/>
+  <rect x="970" y="498" width="190" height="44" rx="6" class="btn"/><text x="1065" y="525" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">Cadastrar livro</text>
+  <rect x="956" y="540" width="218" height="150" rx="8" class="card"/>
+  <text x="970" y="564" font-size="14" font-weight="700" fill="#1F2937">Lista (rolagem horizontal)</text>
+  <rect x="970" y="575" width="190" height="70" rx="6" fill="#FBFCFE" stroke="#E3E8F0"/>
+  <text x="980" y="596" font-size="10" fill="#5B6678">TÍTULO | AUTOR | STATUS</text>
+  <text x="980" y="616" font-size="10" fill="#1F2937">Estruturas... | Wirth | Disponível</text>
+  <text x="980" y="632" font-size="10" fill="#1F2937">Banco de D... | Elmasri | Empr.</text>
+  <text x="1065" y="665" font-size="10" fill="#6B7280" text-anchor="middle">↔ deslize para ver mais colunas</text>
+  <text x="960" y="770" class="note">Mobile: formulário em 1 coluna,</text><text x="960" y="784" class="note">botões grandes, tabela com scroll.</text>
+
+  <!-- LOW VISION -->
+  <rect x="1220" y="100" width="250" height="28" rx="4" class="state-bg"/><text x="1230" y="119" class="state">BAIXA VISÃO (ACESSIBILIDADE)</text>
+  <rect x="1220" y="140" width="250" height="640" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+  <text x="1238" y="175" font-size="22" font-weight="800" fill="#0B3D91">BiblioFácil</text>
+  <text x="1238" y="200" font-size="14" font-weight="700" fill="#111827">Livros</text>
+  <rect x="1238" y="215" width="214" height="38" rx="6" class="alert-err" stroke-width="2"/><text x="1250" y="239" font-size="14" font-weight="700" fill="#7A1A14">Erro: Informe o título.</text>
+  <text x="1238" y="278" font-size="16" font-weight="700" fill="#111827">Título (obrigatório)</text>
+  <rect x="1238" y="286" width="214" height="46" rx="6" class="input-err" stroke-width="2"/>
+  <text x="1250" y="348" font-size="13" fill="#7A1A14" font-weight="700">Campo obrigatório.</text>
+  <text x="1238" y="378" font-size="16" font-weight="700" fill="#111827">Autor (obrigatório)</text>
+  <rect x="1238" y="386" width="214" height="46" rx="6" fill="#FFF" stroke="#111827" stroke-width="2"/><text x="1250" y="415" font-size="17" fill="#111827">Sommerville</text>
+  <text x="1238" y="456" font-size="16" font-weight="700" fill="#111827">ISBN (opcional)</text>
+  <rect x="1238" y="464" width="214" height="46" rx="6" fill="#FFF" stroke="#111827" stroke-width="2"/>
+  <rect x="1238" y="526" width="214" height="50" rx="6" fill="#0B3D91"/><text x="1345" y="557" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">Cadastrar livro</text>
+  <text x="1238" y="605" font-size="14" font-weight="700" fill="#111827">Status por texto:</text>
+  <text x="1238" y="628" font-size="15" fill="#1A7A4C" font-weight="700">● DISPONÍVEL</text>
+  <text x="1238" y="652" font-size="15" fill="#1A4FC7" font-weight="700">● EMPRESTADO</text>
+  <text x="1238" y="700" font-size="11" fill="#374151">Fonte grande, erro com texto,</text><text x="1238" y="714" font-size="11" fill="#374151">borda forte, foco visível,</text><text x="1238" y="728" font-size="11" fill="#374151">não depender só de cor.</text>
+
+  <!-- rules -->
+  <rect x="40" y="730" width="1430" height="360" rx="10" fill="#FFFFFF" stroke="#DDE3EE"/>
+  <text x="65" y="765" font-size="18" font-weight="700" fill="#1F2937">Estados e acessibilidade (Livros)</text>
+  <text x="65" y="795" font-size="14" fill="#374151"><tspan font-weight="700">Carregamento:</tspan> "Cadastrando..." / "Buscando..." com botão desabilitado. <tspan font-weight="700">Vazio:</tspan> "Nenhum livro cadastrado. Cadastre o primeiro livro acima."</text>
+  <text x="65" y="820" font-size="14" fill="#374151"><tspan font-weight="700">Busca vazia:</tspan> "Nenhum livro encontrado para '...'" + ação Limpar busca. <tspan font-weight="700">Sucesso:</tspan> "Livro cadastrado com sucesso." + formulário limpo + lista atualizada.</text>
+  <text x="65" y="845" font-size="14" fill="#374151"><tspan font-weight="700">Erros:</tspan> "Informe o título." / "Informe o autor." / "Não foi possível cadastrar o livro. Tente novamente." (preserva valores).</text>
+  <text x="65" y="875" font-size="14" fill="#374151"><tspan font-weight="700">Celular:</tspan> campos em 1 coluna, botões largura total, tabela com rolagem horizontal (ou cartões). Busca empilhada.</text>
+  <text x="65" y="900" font-size="14" fill="#374151"><tspan font-weight="700">Baixa visão:</tspan> labels visíveis, fonte 16-18px, alto contraste, erros textuais no campo e no topo, status com texto (Disponível/Emprestado).</text>
+  <text x="65" y="930" font-size="13" fill="#6B7280">Campos: Título* (texto), Autor* (texto), ISBN (opcional). Botões: Cadastrar livro, Limpar, Buscar, Limpar busca. Lista: Título, Autor, ISBN, Status.</text>
+</svg>

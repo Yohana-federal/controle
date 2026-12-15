@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" font-family="Arial, Helvetica, sans-serif">
+  <defs><style>
+    .bg{fill:#F5F7FB;} .card{fill:#FFFFFF;stroke:#DDE3EE;stroke-width:1.5;} .title{font-size:28px;font-weight:700;fill:#111827;}
+    .sub{font-size:14px;fill:#6B7280;} .label{font-size:14px;font-weight:700;fill:#374151;} .hint{font-size:12px;fill:#6B7280;}
+    .btn2{fill:#FFFFFF;stroke:#C8D3E1;stroke-width:1.2;} .btn-danger{fill:#FFFFFF;stroke:#E3A9A3;stroke-width:1.2;}
+    .btn-text2{font-size:12px;font-weight:700;fill:#374151;} .btn-textd{font-size:12px;font-weight:700;fill:#B83A2D;}
+    .alert-ok{fill:#EAF7F1;stroke:#CBE8D9;} .alert-err{fill:#FDECEC;stroke:#F2CFCB;} .alert-warn{fill:#FFF8E6;stroke:#F3E3A8;}
+    .alert-text-ok{font-size:12px;fill:#166B45;} .alert-text-err{font-size:12px;fill:#A33225;} .alert-text-warn{font-size:12px;fill:#8A5A12;}
+    .state{font-size:13px;font-weight:700;fill:#4B5563;} .state-bg{fill:#DDE5F2;} .note{font-size:12px;fill:#6B7280;}
+    .brand{font-size:22px;font-weight:800;fill:#1F5EFF;} .menu{font-size:13px;font-weight:700;fill:#4B5563;} .menu-active{font-size:13px;font-weight:700;fill:#1F5EFF;} .menu-bg{fill:#EEF3FF;stroke:#1F5EFF;stroke-width:1;}
+    .th{font-size:11px;font-weight:700;fill:#5B6678;} .td{font-size:12px;fill:#1F2937;} .tdm{font-size:11px;fill:#6B7280;} .line{stroke:#E3E8F0;stroke-width:1;}
+    .badge-g{fill:#E7F5EE;} .badge-g-t{font-size:11px;font-weight:700;fill:#1A7A4C;} .badge-r{fill:#FBEAE8;} .badge-r-t{font-size:11px;font-weight:700;fill:#B83A2D;}
+    .tab{font-size:13px;font-weight:700;fill:#5B6678;} .tab-a{font-size:13px;font-weight:700;fill:#1F5EFF;}
+  </style></defs>
+  <rect width="1500" height="900" fill="#E9EDF5"/>
+  <text x="40" y="48" class="title">5B. Empréstimos — Ativos (F3/F4/F5) — Desktop / Celular / Baixa visão</text>
+  <text x="40" y="72" class="sub">Ações: Renovar +7 (até 3x) e Devolver (com confirmação). Estados: vazio, processando, sucesso, atraso/bloqueio, limite 3/3, erros.</text>
+
+  <!-- DESKTOP -->
+  <rect x="40" y="100" width="140" height="28" rx="4" class="state-bg"/><text x="50" y="119" class="state">DESKTOP (PADRÃO)</text>
+  <rect x="40" y="140" width="860" height="340" rx="10" class="bg" stroke="#C9D3E3"/>
+  <rect x="40" y="140" width="860" height="75" rx="10" fill="#FFF" stroke="#DDE3EE"/><rect x="40" y="190" width="860" height="25" fill="#FFF"/>
+  <text x="65" y="173" class="brand">BiblioFácil</text><text x="700" y="173" font-size="13" fill="#6B7280">Bibliotecário: Maria</text><text x="845" y="173" font-size="13" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="65" y="206" class="menu">Painel</text><text x="125" y="206" class="menu">Livros</text><text x="185" y="206" class="menu">Alunos</text><rect x="245" y="190" width="95" height="24" rx="6" class="menu-bg"/><text x="255" y="206" class="menu-active">Empréstimos</text>
+  <line x1="40" y1="215" x2="900" y2="215" stroke="#DDE3EE"/>
+  <text x="65" y="248" font-size="24" font-weight="700" fill="#111827">Empréstimos</text>
+  <text x="65" y="278" class="tab">Novo empréstimo</text><text x="185" y="278" class="tab-a">Ativos (2)</text><line x1="185" y1="285" x2="250" y2="285" stroke="#1F5EFF" stroke-width="3"/><text x="270" y="278" class="tab">Devolvidos</text>
+  <line x1="65" y1="288" x2="870" y2="288" stroke="#DDE3EE"/>
+  <rect x="65" y="302" width="805" height="160" rx="8" class="card"/>
+  <text x="85" y="330" class="th">ALUNO</text><text x="250" y="330" class="th">LIVRO</text><text x="430" y="330" class="th">PREVISTA</text><text x="520" y="330" class="th">REN.</text><text x="570" y="330" class="th">STATUS</text><text x="680" y="330" class="th">AÇÕES</text>
+  <line x1="85" y1="338" x2="850" y2="338" class="line"/>
+  <text x="85" y="362" class="td">João da Silva</text><text x="85" y="378" class="tdm">2026001</text>
+  <text x="250" y="370" class="td">Estruturas de Dados</text><text x="430" y="370" class="td">15/12/2026</text><text x="525" y="370" class="td">1/3</text>
+  <rect x="565" y="354" width="65" height="22" rx="11" class="badge-r"/><text x="576" y="370" class="badge-r-t">Atrasado</text>
+  <rect x="675" y="352" width="84" height="28" rx="6" class="btn2"/><text x="717" y="371" class="btn-text2" text-anchor="middle">Renovar +7</text>
+  <rect x="767" y="352" width="72" height="28" rx="6" class="btn-danger"/><text x="803" y="371" class="btn-textd" text-anchor="middle">Devolver</text>
+  <line x1="85" y1="392" x2="850" y2="392" class="line"/>
+  <text x="85" y="416" class="td">Ana Souza</text><text x="85" y="432" class="tdm">2026002</text>
+  <text x="250" y="424" class="td">Banco de Dados</text><text x="430" y="424" class="td">24/12/2026</text><text x="525" y="424" class="td">0/3</text>
+  <rect x="565" y="408" width="65" height="22" rx="11" class="badge-g"/><text x="576" y="424" class="badge-g-t">No prazo</text>
+  <rect x="675" y="406" width="84" height="28" rx="6" class="btn2"/><text x="717" y="425" class="btn-text2" text-anchor="middle">Renovar +7</text>
+  <rect x="767" y="406" width="72" height="28" rx="6" class="btn-danger"/><text x="803" y="425" class="btn-textd" text-anchor="middle">Devolver</text>
+
+  <!-- MOBILE -->
+  <rect x="940" y="100" width="210" height="28" rx="4" class="state-bg"/><text x="950" y="119" class="state">CELULAR (RESPONSIVO)</text>
+  <rect x="940" y="140" width="250" height="520" rx="18" fill="#F5F7FB" stroke="#9AA7BD" stroke-width="2"/>
+  <rect x="1040" y="150" width="50" height="6" rx="3" fill="#C7D1DF"/>
+  <rect x="940" y="170" width="250" height="58" fill="#FFF" stroke="#DDE3EE"/>
+  <text x="960" y="193" font-size="18" font-weight="800" fill="#1F5EFF">BiblioFácil</text><text x="1135" y="193" font-size="12" font-weight="700" fill="#C0392B">Sair</text>
+  <text x="960" y="216" font-size="11" font-weight="700" fill="#1F5EFF">Painel</text><text x="1005" y="216" font-size="11" fill="#6B7280">Livros</text><text x="1048" y="216" font-size="11" fill="#6B7280">Alunos</text><text x="1092" y="216" font-size="11" fill="#6B7280">Emp.</text>
+  <text x="960" y="252" font-size="20" font-weight="700" fill="#111827">Empréstimos</text>
+  <text x="960" y="276" font-size="11" fill="#6B7280">Novo</text><text x="1000" y="276" font-size="11" font-weight="700" fill="#1F5EFF">Ativos</text><text x="1042" y="276" font-size="11" fill="#6B7280">Devolvidos</text>
+  <line x1="956" y1="282" x2="1174" y2="282" stroke="#DDE3EE"/>
+  <!-- card list on mobile -->
+  <rect x="956" y="295" width="218" height="150" rx="8" class="card"/>
+  <text x="970" y="318" font-size="13" font-weight="700" fill="#1F2937">João da Silva</text><text x="970" y="334" font-size="11" fill="#6B7280">2026001 · Estruturas de Dados</text>
+  <text x="970" y="352" font-size="11" fill="#374151">Prevista: 15/12/2026 · Ren.: 1/3</text>
+  <rect x="970" y="360" width="62" height="20" rx="10" class="badge-r"/><text x="982" y="374" class="badge-r-t">Atrasado</text>
+  <rect x="970" y="390" width="90" height="40" rx="6" class="btn2"/><text x="1015" y="415" font-size="12" font-weight="700" fill="#374151" text-anchor="middle">Renovar</text>
+  <rect x="1068" y="390" width="90" height="40" rx="6" class="btn-danger"/><text x="1113" y="415" font-size="12" font-weight="700" fill="#B83A2D" text-anchor="middle">Devolver</text>
+  <rect x="956" y="455" width="218" height="150" rx="8" class="card"/>
+  <text x="970" y="478" font-size="13" font-weight="700" fill="#1F2937">Ana Souza</text><text x="970" y="494" font-size="11" fill="#6B7280">2026002 · Banco de Dados</text>
+  <text x="970" y="512" font-size="11" fill="#374151">Prevista: 24/12/2026 · Ren.: 0/3</text>
+  <rect x="970" y="520" width="62" height="20" rx="10" class="badge-g"/><text x="980" y="534" class="badge-g-t">No prazo</text>
+  <rect x="970" y="550" width="90" height="40" rx="6" class="btn2"/><text x="1015" y="575" font-size="12" font-weight="700" fill="#374151" text-anchor="middle">Renovar</text>
+  <rect x="1068" y="550" width="90" height="40" rx="6" class="btn-danger"/><text x="1113" y="575" font-size="12" font-weight="700" fill="#B83A2D" text-anchor="middle">Devolver</text>
+  <text x="960" y="635" class="note" font-size="11">Mobile: lista em cartões (sem</text>
+  <text x="960" y="649" class="note" font-size="11">tabela apertada) ou scroll horizontal.</text>
+
+  <!-- LOW VISION -->
+  <rect x="1220" y="100" width="250" height="28" rx="4" class="state-bg"/><text x="1230" y="119" class="state">BAIXA VISÃO (ACESSIBILIDADE)</text>
+  <rect x="1220" y="140" width="250" height="520" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+  <text x="1238" y="175" font-size="22" font-weight="800" fill="#0B3D91">BiblioFácil</text>
+  <text x="1238" y="200" font-size="14" fill="#111827">Menu: Painel | Livros | Alunos | Empréstimos | Sair</text>
+  <line x1="1238" y1="212" x2="1452" y2="212" stroke="#111827"/>
+  <text x="1238" y="242" font-size="22" font-weight="700" fill="#111827">Ativos</text>
+  <rect x="1238" y="255" width="214" height="150" rx="8" fill="#FFF9F9" stroke="#B00020" stroke-width="2"/>
+  <text x="1250" y="282" font-size="16" font-weight="700" fill="#111827">João da Silva</text>
+  <text x="1250" y="302" font-size="14" fill="#111827">Livro: Estruturas de Dados</text>
+  <text x="1250" y="322" font-size="14" fill="#111827">Prevista: 15/12/2026</text>
+  <text x="1250" y="342" font-size="14" fill="#B00020" font-weight="700">STATUS: ATRASADO</text>
+  <text x="1250" y="362" font-size="14" fill="#111827">Renovações: 1 de 3</text>
+  <rect x="1250" y="372" width="90" height="44" rx="6" fill="#FFF" stroke="#111827" stroke-width="2"/><text x="1295" y="400" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Renovar</text>
+  <rect x="1348" y="372" width="92" height="44" rx="6" fill="#B00020"/><text x="1394" y="400" font-size="14" font-weight="700" fill="#FFF" text-anchor="middle">Devolver</text>
+  <rect x="1238" y="420" width="214" height="90" rx="8" fill="#F0F7F2" stroke="#1A7A4C" stroke-width="2"/>
+  <text x="1250" y="446" font-size="16" font-weight="700" fill="#111827">Ana Souza</text>
+  <text x="1250" y="468" font-size="14" fill="#1A7A4C" font-weight="700">STATUS: NO PRAZO</text>
+  <text x="1250" y="490" font-size="14" fill="#111827">Prevista: 24/12/2026</text>
+  <text x="1238" y="540" font-size="11" fill="#374151">Fonte grande, contraste alto,</text>
+  <text x="1238" y="554" font-size="11" fill="#374151">status por TEXTO + cor + borda,</text>
+  <text x="1238" y="568" font-size="11" fill="#374151">botões grandes (44-48px),</text>
+  <text x="1238" y="582" font-size="11" fill="#374151">área de toque espaçada.</text>
+
+  <!-- mensagens/resumo -->
+  <rect x="40" y="510" width="860" height="360" rx="10" fill="#FFFFFF" stroke="#DDE3EE"/>
+  <text x="65" y="545" font-size="18" font-weight="700" fill="#1F2937">Mensagens e estados (todas as versões)</text>
+  <rect x="65" y="560" width="500" height="28" rx="6" class="alert-ok"/><text x="80" y="579" class="alert-text-ok">Renovado. Nova prevista: 31/12/2026 (renovação 1/3).</text>
+  <rect x="65" y="595" width="380" height="28" rx="6" class="alert-ok"/><text x="80" y="614" class="alert-text-ok">Devolução registrada com sucesso. Livro disponível.</text>
+  <rect x="65" y="630" width="500" height="28" rx="6" class="alert-warn"/><text x="80" y="649" class="alert-text-warn">Devolução com atraso. Aluno bloqueado até 22/12/2026.</text>
+  <rect x="65" y="665" width="420" height="28" rx="6" class="alert-err"/><text x="80" y="684" class="alert-text-err">Não é possível renovar: limite de 3 renovações atingido.</text>
+  <rect x="65" y="700" width="380" height="28" rx="6" class="alert-err"/><text x="80" y="719" class="alert-text-err">Não é possível renovar empréstimo já devolvido.</text>
+  <rect x="455" y="700" width="260" height="28" rx="6" class="alert-err"/><text x="470" y="719" class="alert-text-err">Este empréstimo já foi devolvido.</text>
+  <text x="65" y="760" class="note">Lista vazia: "Nenhum empréstimo ativo no momento." | Carregando: "Processando..." no botão da linha.</text>
+  <text x="65" y="782" class="note">Confirmação antes de devolver: "Confirmar devolução do livro '...' para ...? Esta ação não pode ser desfeita."</text>
+  <text x="65" y="804" class="note">Acessibilidade: foco visível, labels, alvo >=44px, status por texto, mensagens próximas ao contexto.</text>
+</svg>
