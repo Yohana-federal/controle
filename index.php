@@ -93,14 +93,14 @@ declare(strict_types=1);
                   id="usuario"
                   name="usuario"
                   class="input app-input"
-                  placeholder="Ex.: maria.biblioteca"
+                  placeholder="Ex.: usuario.biblioteca"
                   autocomplete="username"
                   autocapitalize="none"
                   spellcheck="false"
                   required
                   aria-required="true"
                   aria-describedby="usuario-ajuda"
-                  value="maria.biblioteca"
+                  value=""
                 >
                 <p id="usuario-ajuda" class="field-hint">Digite o usuário fornecido pela biblioteca.</p>
               </div>
@@ -117,12 +117,12 @@ declare(strict_types=1);
                   id="senha"
                   name="senha"
                   class="input app-input"
-                  placeholder="Digite sua senha"
+                  placeholder="Ex.: sua senha"
                   autocomplete="current-password"
                   required
                   aria-required="true"
                   aria-describedby="senha-ajuda"
-                  value="Senha@2026"
+                  value=""
                 >
                 <p id="senha-ajuda" class="field-hint">A senha diferencia maiúsculas de minúsculas.</p>
               </div>
