@@ -14,6 +14,9 @@ $menu = [
     'alunos' => ['alunos.php', 'Alunos'],
     'emprestimos' => ['emprestimos.php', 'Empréstimos'],
 ];
+
+// O menu superior exibe apenas Painel e Livros em todas as páginas.
+unset($menu['alunos'], $menu['emprestimos']);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
