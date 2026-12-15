@@ -430,6 +430,61 @@ a:focus-visible {
   line-height: 1.45;
 }
 
+.field-error {
+  min-height: 1.2em;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #a14940;
+}
+
+.field-error:empty {
+  margin-top: 0;
+  min-height: 0;
+}
+
+.field-meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field-meta-row .field-hint {
+  margin-bottom: 0;
+}
+
+.field-counter {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-counter-ok {
+  color: #5c6b52;
+  font-weight: 600;
+}
+
+.field-counter-warn {
+  color: #8a5a2b;
+}
+
+.app-input.input-invalid {
+  border-color: #c98a81;
+  background-color: #fffaf9;
+}
+
+.app-input.input-invalid:focus,
+.app-input.input-invalid:focus-visible {
+  border-color: #b86d63;
+  box-shadow: 0 0 0 3px rgba(184, 109, 99, 0.14);
+}
+
+.app-input.input-valid {
+  border-color: #9aaa8f;
+}
+
 .field-hint.error {
   color: #8f4a40;
   font-weight: 500;
@@ -933,6 +988,23 @@ body.app-page {
 .btn-primary:hover {
   background: var(--color-primary-hover);
   border-color: var(--color-primary-hover);
+}
+
+.btn-disabled-soft,
+.btn-primary.btn-disabled-soft:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.field-caps {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #8a5a2b;
+  font-weight: 600;
+}
+
+.field-caps[hidden] {
+  display: none !important;
 }
 
 .btn-secondary {

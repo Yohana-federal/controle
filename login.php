@@ -149,10 +149,11 @@ $flash = get_flash();
                   spellcheck="false"
                   required
                   aria-required="true"
-                  aria-describedby="usuario-ajuda"
+                  aria-describedby="usuario-ajuda usuario-erro"
                   value="<?= e($usuario) ?>"
                 >
                 <p id="usuario-ajuda" class="field-hint">Digite o usuário fornecido pela biblioteca.</p>
+                <p id="usuario-erro" class="field-error" aria-live="polite"></p>
               </div>
 
               <div class="field">
@@ -169,9 +170,11 @@ $flash = get_flash();
                   autocomplete="current-password"
                   required
                   aria-required="true"
-                  aria-describedby="senha-ajuda"
+                  aria-describedby="senha-ajuda senha-caps senha-erro"
                 >
                 <p id="senha-ajuda" class="field-hint">A senha diferencia maiúsculas de minúsculas.</p>
+                <p id="senha-caps" class="field-caps" aria-live="polite" hidden>Caps Lock está ativado.</p>
+                <p id="senha-erro" class="field-error" aria-live="polite"></p>
               </div>
 
               <div class="form-meta">

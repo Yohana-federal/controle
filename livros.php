@@ -91,23 +91,29 @@ require __DIR__ . '/includes/header.php';
     <p class="panel-subtitle">Campos com <span class="required">*</span> são obrigatórios.</p>
   </div>
   <div class="panel-body">
-    <form action="livros.php" method="post" class="form-grid" data-loading>
+    <form action="livros.php" method="post" class="form-grid" id="form-cadastro-livro" data-loading data-validate-livro novalidate>
       <div class="field">
         <label class="field-label" for="titulo">Título *</label>
-        <input class="input app-input" type="text" id="titulo" name="titulo" value="<?= e($old['titulo']) ?>" placeholder="Ex.: Dom Casmurro" required aria-required="true">
+        <input class="input app-input" type="text" id="titulo" name="titulo" value="<?= e($old['titulo']) ?>" placeholder="Ex.: Dom Casmurro" required aria-required="true" aria-describedby="titulo-erro" maxlength="150" autocomplete="off">
+        <p id="titulo-erro" class="field-error" aria-live="polite"></p>
       </div>
       <div class="field">
         <label class="field-label" for="autor">Autor *</label>
-        <input class="input app-input" type="text" id="autor" name="autor" value="<?= e($old['autor']) ?>" placeholder="Ex.: Machado de Assis" required aria-required="true">
+        <input class="input app-input" type="text" id="autor" name="autor" value="<?= e($old['autor']) ?>" placeholder="Ex.: Machado de Assis" required aria-required="true" aria-describedby="autor-erro" maxlength="120" autocomplete="off">
+        <p id="autor-erro" class="field-error" aria-live="polite"></p>
       </div>
       <div class="field">
         <label class="field-label" for="isbn">ISBN <span class="field-optional">(opcional)</span></label>
-        <input class="input app-input" type="text" id="isbn" name="isbn" value="<?= e($old['isbn']) ?>" placeholder="Ex.: 9788535902778" aria-describedby="isbn-ajuda">
-        <p id="isbn-ajuda" class="field-hint">Aceita 10 ou 13 dígitos.</p>
+        <input class="input app-input" type="text" id="isbn" name="isbn" value="<?= e($old['isbn']) ?>" placeholder="Ex.: 978-85-359-0277-8" aria-describedby="isbn-ajuda isbn-erro isbn-contador" inputmode="numeric" maxlength="17" autocomplete="off">
+        <div class="field-meta-row">
+          <p id="isbn-ajuda" class="field-hint">Opcional. Use 10 ou 13 dígitos (hifens são aceitos).</p>
+          <p id="isbn-contador" class="field-counter" aria-live="polite">0 dígitos</p>
+        </div>
+        <p id="isbn-erro" class="field-error" aria-live="polite"></p>
       </div>
       <div class="form-actions form-actions-end">
         <button type="submit" class="btn btn-primary" data-loading-text="Salvando...">Cadastrar livro</button>
-        <button type="reset" class="btn btn-secondary">Limpar</button>
+        <button type="reset" class="btn btn-secondary" id="btn-limpar-livro">Limpar</button>
       </div>
     </form>
   </div>
