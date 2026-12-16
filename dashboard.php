@@ -83,7 +83,7 @@ require __DIR__ . '/includes/header.php';
         <span>Cadastrar e consultar aluno por matrícula.</span>
         <span class="shortcut-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="shortcut-card" href="emprestimos.php?aba=novo">
+      <a class="shortcut-card" href="emprestimo_realizar.php">
         <span class="shortcut-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>

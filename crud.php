@@ -11,6 +11,7 @@ $flash = get_flash();
 
 $total_livros = (int) $pdo->query('SELECT COUNT(*) FROM livros WHERE removido_em IS NULL')->fetchColumn();
 $total_alunos = (int) $pdo->query('SELECT COUNT(*) FROM alunos WHERE removido_em IS NULL')->fetchColumn();
+$total_emprestimos = (int) $pdo->query('SELECT COUNT(*) FROM emprestimos')->fetchColumn();
 
 $active_page = 'crud';
 $page_title = 'Início do CRUD';
@@ -40,6 +41,11 @@ require __DIR__ . '/includes/header.php';
     <strong class="stat-value"><?= $total_alunos ?></strong>
     <span class="stat-hint">Registros ativos no cadastro</span>
   </div>
+  <div class="stat-card">
+    <span class="stat-label">Empréstimos</span>
+    <strong class="stat-value"><?= $total_emprestimos ?></strong>
+    <span class="stat-hint">Empréstimos registrados</span>
+  </div>
 </section>
 
 <section class="panel" aria-labelledby="crud-cadastros">
@@ -63,6 +69,14 @@ require __DIR__ . '/includes/header.php';
         </span>
         <strong>Alunos</strong>
         <span>Lista de alunos, detalhes, editar e excluir.</span>
+        <span class="shortcut-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="shortcut-card" href="emprestimos.php">
+        <span class="shortcut-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <strong>Empréstimos</strong>
+        <span>Lista de empréstimos, detalhes, editar e excluir.</span>
         <span class="shortcut-arrow" aria-hidden="true">→</span>
       </a>
     </div>
