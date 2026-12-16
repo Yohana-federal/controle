@@ -1482,3 +1482,28 @@ body.app-page {
     font-size: 1.55rem;
   }
 }
+
+.app-brand-link { text-decoration: none; color: inherit; }
+.app-brand-link:hover .app-brand-name { color: var(--color-primary); }
+
+.page-header-row { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+.page-header-row .page-header { margin-bottom:0; }
+.page-header-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+
+.icon-action { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:8px; border:1px solid var(--color-border-strong); background:var(--color-surface); color:#5c4332; text-decoration:none; cursor:pointer; padding:0; transition:background-color var(--transition), border-color var(--transition), color var(--transition); }
+.icon-action:hover { background: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary); }
+.icon-action-danger { color:#8f4a40; border-color:#d9b9b4; background:#fffaf9; }
+.icon-action-danger:hover { background: var(--color-error-bg); border-color:#c98a81; color:#8f4a40; }
+.icon-action svg { width:18px; height:18px; display:block; }
+.icon-actions { display:inline-flex; align-items:center; gap:8px; justify-content:flex-end; }
+.icon-actions .inline-form { display:inline-flex; margin:0; }
+.data-table th.col-actions, .data-table td.col-actions { width:110px; text-align:right; white-space:nowrap; }
+
+.list-item-link { color:#3f3833; font-weight:700; text-decoration:none; }
+.list-item-link:hover { color:var(--color-primary); text-decoration:underline; text-underline-offset:3px; }
+
+.back-link { display:inline-flex; align-items:center; gap:6px; color:var(--color-primary); text-decoration:none; font-weight:600; font-size:0.9rem; margin-bottom:10px; }
+.back-link:hover { text-decoration:underline; text-underline-offset:3px; }
+
+.detail-card-actions { margin-top:18px; padding-top:16px; border-top:1px solid var(--color-border); display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.form-panel-narrow { max-width: 860px; }
