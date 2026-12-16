@@ -7,6 +7,7 @@ declare(strict_types=1);
 $active_page = $active_page ?? '';
 $page_title = $page_title ?? 'BiblioFácil';
 $nome_operador = function_exists('operador_nome') ? operador_nome() : 'Bibliotecário';
+$perfil = function_exists('operador_perfil') ? operador_perfil() : '';
 
 $menu = [
     'dashboard' => ['dashboard.php', 'Painel'],
@@ -14,9 +15,6 @@ $menu = [
     'alunos' => ['alunos.php', 'Alunos'],
     'emprestimos' => ['emprestimos.php', 'Empréstimos'],
 ];
-
-// O menu superior exibe apenas Painel e Livros em todas as páginas.
-unset($menu['alunos'], $menu['emprestimos']);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -47,7 +45,7 @@ unset($menu['alunos'], $menu['emprestimos']);
       </div>
 
       <div class="app-user">
-        <span class="user-label">Operador</span>
+        <span class="user-label"><?= $perfil === 'admin' ? 'Admin' : 'Operador' ?></span>
         <span class="user-name"><?= e($nome_operador) ?></span>
         <a href="logout.php" class="btn btn-ghost btn-sm">Sair</a>
       </div>

@@ -41,7 +41,7 @@ function get_flash(): ?array
     return $flash;
 }
 
-/** Ícone simples para alertas (mesmo padrão da página de abertura). */
+/** Ícone simples para alertas. */
 function alert_icon(string $type): string
 {
     $paths = [
@@ -108,4 +108,16 @@ function badge(string $text, string $kind = 'info'): string
     $allowed = ['success', 'info', 'warning', 'error'];
     $kind = in_array($kind, $allowed, true) ? $kind : 'info';
     return '<span class="badge badge-' . $kind . '">' . e($text) . '</span>';
+}
+
+/** Gera código alfanumérico aleatório para exemplar. */
+function generate_exemplar_code(int $length = 8): string
+{
+    $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    $max = strlen($chars) - 1;
+    $code = '';
+    for ($i = 0; $i < $length; $i++) {
+        $code .= $chars[random_int(0, $max)];
+    }
+    return $code;
 }

@@ -6,45 +6,45 @@ require __DIR__ . '/includes/functions.php';
 
 require_guest();
 
-$email = '';
+$login = '';
 $erro = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim((string) ($_POST['email'] ?? ''));
+    $login = trim((string) ($_POST['login'] ?? ''));
     $senha = (string) ($_POST['senha'] ?? '');
 
-    if ($email === '' || $senha === '') {
+    if ($login === '' || $senha === '') {
         $erro = [
             'type' => 'error',
-            'title' => 'Preencha e-mail e senha.',
+            'title' => 'Preencha usuário/e-mail e senha.',
             'text' => 'Informe os dois campos para entrar no sistema.',
-        ];
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erro = [
-            'type' => 'error',
-            'title' => 'E-mail inválido.',
-            'text' => 'Informe um e-mail válido para continuar.',
         ];
     } else {
         try {
             $pdo = require __DIR__ . '/config/db.php';
-            $stmt = $pdo->prepare('SELECT id, nome, email, senha_hash FROM usuarios WHERE email = :email LIMIT 1');
-            $stmt->execute([':email' => $email]);
+            $stmt = $pdo->prepare(
+                'SELECT id, usuario, email, senha_hash, perfil, ativo
+                 FROM bibliotecarios
+                 WHERE usuario = :login OR email = :login_email
+                 LIMIT 1'
+            );
+            $stmt->execute([':login' => $login, ':login_email' => $login]);
             $row = $stmt->fetch();
 
-            if ($row && password_verify($senha, (string) $row['senha_hash'])) {
+            if ($row && (int) $row['ativo'] === 1 && password_verify($senha, (string) $row['senha_hash'])) {
                 session_regenerate_id(true);
-                $_SESSION['usuario_id'] = (int) $row['id'];
-                $_SESSION['usuario_nome'] = (string) $row['nome'];
-                $_SESSION['usuario_email'] = (string) $row['email'];
-                set_flash('success', 'Bem-vindo(a), ' . $row['nome'] . '.', 'Você entrou no sistema BiblioFácil.');
+                $_SESSION['bibliotecario_id'] = (int) $row['id'];
+                $_SESSION['bibliotecario_usuario'] = (string) $row['usuario'];
+                $_SESSION['bibliotecario_email'] = (string) $row['email'];
+                $_SESSION['bibliotecario_perfil'] = (string) $row['perfil'];
+                set_flash('success', 'Bem-vindo(a), ' . $row['usuario'] . '.', 'Você entrou no sistema BiblioFácil.');
                 redirect('dashboard.php');
             }
 
             $erro = [
                 'type' => 'error',
-                'title' => 'E-mail ou senha inválidos.',
-                'text' => 'Confira os dados informados e tente novamente.',
+                'title' => 'Credenciais inválidas.',
+                'text' => 'Confira usuário/e-mail e senha e tente novamente.',
             ];
         } catch (PDOException $e) {
             error_log('BiblioFácil - erro no login: ' . $e->getMessage());
@@ -136,30 +136,31 @@ $flash = get_flash();
                 <?= render_alert($flash['type'], $flash['title'], $flash['text']) ?>
               <?php elseif (($_GET['msg'] ?? '') === 'sessao'): ?>
                 <?= render_alert('info', 'Faça login para continuar.', 'Sua sessão expirou ou você tentou acessar uma página interna.') ?>
+              <?php elseif (($_GET['msg'] ?? '') === 'logout'): ?>
+                <?= render_alert('info', 'Sessão encerrada.', 'Você saiu do sistema com segurança.') ?>
               <?php else: ?>
-                <?= render_alert('info', 'Faça login para continuar.', 'Use o e-mail e a senha cadastrados para acessar o sistema.') ?>
+                <?= render_alert('info', 'Faça login para continuar.', 'Use seu usuário ou e-mail e sua senha para acessar o sistema.') ?>
               <?php endif; ?>
             </div>
 
             <form id="login-form" class="login-form" action="login.php" method="post" novalidate data-loading>
               <div class="field">
-                <label class="field-label" for="email">E-mail <span class="required" aria-hidden="true">*</span></label>
+                <label class="field-label" for="login">Usuário ou e-mail <span class="required" aria-hidden="true">*</span></label>
                 <input
-                  type="email"
-                  id="email"
-                  name="email"
+                  type="text"
+                  id="login"
+                  name="login"
                   class="input app-input"
-                  placeholder="Ex.: Biblioteca@restrito.com.br"
-                  autocomplete="email"
+                  placeholder="Ex.: admin ou admin@bibliofacil.local"
+                  autocomplete="username"
                   autocapitalize="none"
                   spellcheck="false"
                   required
                   aria-required="true"
-                  aria-describedby="email-ajuda email-erro"
-                  value="<?= e($email) ?>"
+                  aria-describedby="login-ajuda"
+                  value="<?= e($login) ?>"
                 >
-                <p id="email-ajuda" class="field-hint">Digite o e-mail cadastrado para acesso.</p>
-                <p id="email-erro" class="field-error" aria-live="polite"></p>
+                <p id="login-ajuda" class="field-hint">Você pode entrar com o usuário ou com o e-mail cadastrado.</p>
               </div>
 
               <div class="field">
@@ -176,18 +177,10 @@ $flash = get_flash();
                   autocomplete="current-password"
                   required
                   aria-required="true"
-                  aria-describedby="senha-ajuda senha-caps senha-erro"
+                  aria-describedby="senha-ajuda senha-caps"
                 >
                 <p id="senha-ajuda" class="field-hint">A senha diferencia maiúsculas de minúsculas.</p>
                 <p id="senha-caps" class="field-caps" aria-live="polite" hidden>Caps Lock está ativado.</p>
-                <p id="senha-erro" class="field-error" aria-live="polite"></p>
-              </div>
-
-              <div class="form-meta">
-                <label class="remember-label" for="lembrar">
-                  <input type="checkbox" id="lembrar" name="lembrar" class="checkbox checkbox-primary remember-check">
-                  <span>Lembrar meu e-mail neste computador</span>
-                </label>
               </div>
 
               <button type="submit" id="btn-entrar" class="btn btn-primary btn-entrar" data-loading-text="Entrando...">
