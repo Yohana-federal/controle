@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 try {
     $pdo = new PDO(
-        'mysql:host=localhost;dbname=bibliofacil;charset=utf8mb4',
+        'mysql:host=localhost;dbname=restrito;charset=utf8mb4',
         'seu_usuario',
         'sua_senha',
         [

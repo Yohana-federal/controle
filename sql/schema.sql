@@ -1,17 +1,18 @@
 -- BiblioFácil — estrutura do banco (MySQL/MariaDB via XAMPP)
-CREATE DATABASE IF NOT EXISTS bibliofacil
+-- Banco de acesso restrito do sistema.
+CREATE DATABASE IF NOT EXISTS restrito
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE bibliofacil;
+USE restrito;
 
 CREATE TABLE IF NOT EXISTS usuarios (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nome VARCHAR(120) NOT NULL,
-  usuario VARCHAR(80) NOT NULL,
+  email VARCHAR(150) NOT NULL,
   senha_hash VARCHAR(255) NOT NULL,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_usuarios_usuario (usuario)
+  UNIQUE KEY uk_usuarios_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS alunos (

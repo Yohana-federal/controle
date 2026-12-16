@@ -21,10 +21,10 @@
     });
   }
 
-  // Login: validação leve, Caps Lock, lembrar usuário e botão "Entrar" habilitado só quando pronto
+  // Login: validação leve, Caps Lock, lembrar e-mail e botão "Entrar" habilitado só quando pronto
   var loginForm = document.getElementById('login-form');
   if (loginForm) {
-    var usuarioLogin = loginForm.querySelector('#usuario');
+    var emailLogin = loginForm.querySelector('#email');
     var senhaLogin = loginForm.querySelector('#senha');
     var lembrar = loginForm.querySelector('#lembrar');
     var btnEntrar = loginForm.querySelector('#btn-entrar');
@@ -44,9 +44,16 @@
       else input.removeAttribute('aria-invalid');
     }
 
-    function validarUsuarioLogin(mostrar) {
-      var msg = usuarioLogin.value.trim() === '' ? 'Informe o usuário.' : '';
-      if (mostrar || usuarioLogin.dataset.touched === '1') setErro(usuarioLogin, msg);
+    function emailValido(valor) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+    }
+
+    function validarEmailLogin(mostrar) {
+      var v = emailLogin.value.trim();
+      var msg = '';
+      if (v === '') msg = 'Informe o e-mail.';
+      else if (!emailValido(v)) msg = 'Informe um e-mail válido (ex.: nome@dominio.com).';
+      if (mostrar || emailLogin.dataset.touched === '1') setErro(emailLogin, msg);
       return msg === '';
     }
 
@@ -58,7 +65,7 @@
 
     function atualizarBotaoEntrar() {
       if (!btnEntrar) return;
-      var pronto = usuarioLogin.value.trim() !== '' && senhaLogin.value !== '';
+      var pronto = emailLogin.value.trim() !== '' && senhaLogin.value !== '';
       btnEntrar.disabled = !pronto;
       btnEntrar.classList.toggle('btn-disabled-soft', !pronto);
     }
@@ -69,12 +76,12 @@
       capsAviso.hidden = !on;
     }
 
-    // Lembrar usuário (localStorage) - restaura no carregamento
-    function restaurarUsuarioLembrado() {
+    // Lembrar e-mail (localStorage) - restaura no carregamento
+    function restaurarEmailLembrado() {
       try {
-        var salvo = localStorage.getItem('bibliofacil_usuario_lembrado');
-        if (salvo && usuarioLogin.value.trim() === '') {
-          usuarioLogin.value = salvo;
+        var salvo = localStorage.getItem('bibliofacil_email_lembrado');
+        if (salvo && emailLogin.value.trim() === '') {
+          emailLogin.value = salvo;
           if (lembrar) lembrar.checked = true;
         }
       } catch (err) {}
@@ -82,26 +89,26 @@
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', restaurarUsuarioLembrado);
+      document.addEventListener('DOMContentLoaded', restaurarEmailLembrado);
     } else {
-      restaurarUsuarioLembrado();
+      restaurarEmailLembrado();
     }
 
     if (lembrar) {
       lembrar.addEventListener('change', function () {
         try {
-          if (lembrar.checked) localStorage.setItem('bibliofacil_usuario_lembrado', usuarioLogin.value.trim());
-          else localStorage.removeItem('bibliofacil_usuario_lembrado');
+          if (lembrar.checked) localStorage.setItem('bibliofacil_email_lembrado', emailLogin.value.trim());
+          else localStorage.removeItem('bibliofacil_email_lembrado');
         } catch (err) {}
       });
     }
 
-    usuarioLogin.addEventListener('blur', function () { usuarioLogin.dataset.touched = '1'; validarUsuarioLogin(true); atualizarBotaoEntrar(); });
-    usuarioLogin.addEventListener('input', function () {
-      if (usuarioLogin.dataset.touched === '1') validarUsuarioLogin(true);
+    emailLogin.addEventListener('blur', function () { emailLogin.dataset.touched = '1'; validarEmailLogin(true); atualizarBotaoEntrar(); });
+    emailLogin.addEventListener('input', function () {
+      if (emailLogin.dataset.touched === '1') validarEmailLogin(true);
       atualizarBotaoEntrar();
       if (lembrar && lembrar.checked) {
-        try { localStorage.setItem('bibliofacil_usuario_lembrado', usuarioLogin.value.trim()); } catch (err) {}
+        try { localStorage.setItem('bibliofacil_email_lembrado', emailLogin.value.trim()); } catch (err) {}
       }
     });
 
@@ -120,23 +127,23 @@
     window.addEventListener('pageshow', atualizarBotaoEntrar);
 
     loginForm.addEventListener('submit', function (e) {
-      usuarioLogin.dataset.touched = '1';
+      emailLogin.dataset.touched = '1';
       senhaLogin.dataset.touched = '1';
-      var okU = validarUsuarioLogin(true);
+      var okE = validarEmailLogin(true);
       var okS = validarSenhaLogin(true);
       atualizarBotaoEntrar();
-      if (!okU || !okS) {
+      if (!okE || !okS) {
         e.preventDefault();
         e.stopImmediatePropagation();
         loginForm.dataset.submitted = '0';
-        (okU ? senhaLogin : usuarioLogin).focus();
+        (okE ? senhaLogin : emailLogin).focus();
         return;
       }
-      // Salva/remove usuário lembrado no envio válido
+      // Salva/remove e-mail lembrado no envio válido
       if (lembrar) {
         try {
-          if (lembrar.checked) localStorage.setItem('bibliofacil_usuario_lembrado', usuarioLogin.value.trim());
-          else localStorage.removeItem('bibliofacil_usuario_lembrado');
+          if (lembrar.checked) localStorage.setItem('bibliofacil_email_lembrado', emailLogin.value.trim());
+          else localStorage.removeItem('bibliofacil_email_lembrado');
         } catch (err) {}
       }
     });

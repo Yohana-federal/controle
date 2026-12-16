@@ -1,10 +1,14 @@
 -- BiblioFácil — dados de exemplo (protótipo acadêmico)
--- Usuário bibliotecário de EXEMPLO: usuario.biblioteca / senha123
--- Troque a senha ao instalar localmente. Hash gerado com password_hash('senha123', PASSWORD_DEFAULT).
-USE bibliofacil;
+-- Usuário padrão (controle de acesso): Biblioteca@restrito.com.br / Contr013
+-- Troque a senha ao instalar localmente. Hash gerado com password_hash('Contr013', PASSWORD_DEFAULT).
+USE restrito;
 
-INSERT IGNORE INTO usuarios (id, nome, usuario, senha_hash) VALUES
-(1, 'Operador Exemplo', 'usuario.biblioteca', '$2y$12$D/0VeN9PME6GG42WVijTOOWnUzn2A1av1PcUeabLeZ0HxZJia40uC');
+INSERT INTO usuarios (id, nome, email, senha_hash) VALUES
+(1, 'Bibliotecária', 'Biblioteca@restrito.com.br', '$2y$12$aYgF5wbmR9u7nQyOs5YSvuUL2fbChI3AbMEhPfZWTR9L17e4owEZa')
+ON DUPLICATE KEY UPDATE
+  nome = VALUES(nome),
+  email = VALUES(email),
+  senha_hash = VALUES(senha_hash);
 
 INSERT IGNORE INTO alunos (id, nome, matricula, email, bloqueado_ate) VALUES
 (1, 'Ana Beatriz Souza', '202400112', 'ana.souza@aluno.uf.br', NULL),

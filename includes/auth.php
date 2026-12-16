@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-/** Exige sessão de bibliotecário; redireciona para login quando ausente. */
+/** Exige sessão autenticada; redireciona para login quando ausente. */
 function require_login(): void
 {
     if (empty($_SESSION['usuario_id'])) {
@@ -27,4 +27,10 @@ function require_guest(): void
 function operador_nome(): string
 {
     return (string) ($_SESSION['usuario_nome'] ?? 'Bibliotecário');
+}
+
+/** E-mail do usuário autenticado (sessão). */
+function operador_email(): string
+{
+    return (string) ($_SESSION['usuario_email'] ?? '');
 }
